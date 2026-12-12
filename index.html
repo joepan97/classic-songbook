@@ -3,120 +3,775 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="金曲歌單排行榜：20 首經典華語歌、點歌編號與歌詞來源。">
+<meta name="description" content="金曲歌單排行榜：20 首經典華語歌、點歌編號與歌詞全文。">
 <title>金曲歌單排行榜｜20 首經典華語歌</title>
 <style>
 :root{color-scheme:dark;--bg:#171013;--ink:#fff1da;--gold:#f2c674;--muted:#d8bbaa;--line:#674939;--card:#28191d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#4a1f30,var(--bg) 35rem);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{width:min(65rem,100%);margin:auto;padding:clamp(1rem,4vw,3rem)}header{border-block:1px solid var(--line);padding:1.4rem 0 1.6rem;margin:1rem 0 1.5rem}.eyebrow{color:var(--gold);letter-spacing:.22em;font-size:.85rem;font-weight:700}h1{font-size:clamp(2rem,7vw,4.5rem);line-height:1.15;margin:.35rem 0 .7rem}p{margin:0;color:var(--muted)}.filter{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1rem;margin-bottom:.5rem}label{font-weight:700}input{flex:1 1 12rem;min-width:0;font:inherit;padding:.55rem .75rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.45rem}input::placeholder{color:var(--muted)}#count{margin-bottom:.65rem;font-size:.85rem}.songs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;list-style:none;padding:0;margin:0}.song{display:flex;align-items:center;gap:clamp(.5rem,2vw,.85rem);padding:.75rem;background:var(--card);border:1px solid var(--line);border-radius:.55rem}.song[hidden]{display:none}.rank{font-size:.86rem;color:var(--gold);font-variant-numeric:tabular-nums}.info{flex:1}h2{margin:0;font-size:1.08rem}li p{font-size:.85rem}.code{font-variant-numeric:tabular-nums}a{color:var(--gold);text-align:right;font-size:.9rem;flex-shrink:0;text-underline-offset:.19rem;display:flex;flex-direction:column;justify-content:center;min-height:44px}a span{display:none}a small{display:block;color:var(--muted);font-size:.73rem}a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}footer{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.9rem}@media(max-width:46rem){.songs{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#4a1f30,var(--bg) 35rem);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{width:min(65rem,100%);margin:auto;padding:clamp(1rem,4vw,3rem)}header{border-block:1px solid var(--line);padding:1.4rem 0 1.6rem;margin:1rem 0 1.5rem}.eyebrow{color:var(--gold);letter-spacing:.22em;font-size:.85rem;font-weight:700}h1{font-size:clamp(2rem,7vw,4.5rem);line-height:1.15;margin:.35rem 0 .7rem}p{margin:0;color:var(--muted)}.filter{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1rem;margin-bottom:.5rem}label{font-weight:700}input{flex:1 1 12rem;min-width:0;font:inherit;padding:.55rem .75rem;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:.45rem}input::placeholder{color:var(--muted)}#count{margin-bottom:.65rem;font-size:.85rem}.songs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;list-style:none;padding:0;margin:0}.song{padding:.75rem;background:var(--card);border:1px solid var(--line);border-radius:.55rem}.song-row{display:flex;align-items:center;gap:clamp(.5rem,2vw,.85rem)}.song[hidden]{display:none}.rank{font-size:.86rem;color:var(--gold);font-variant-numeric:tabular-nums}.info{flex:1}h2{margin:0;font-size:1.08rem}li p{font-size:.85rem}.code{font-variant-numeric:tabular-nums}a{color:var(--gold);text-underline-offset:.19rem}a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}details.lyrics{margin-top:.4rem}details.lyrics>summary{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;list-style:none;color:var(--gold);font-size:.9rem;font-weight:700;min-height:44px}details.lyrics>summary::-webkit-details-marker{display:none}details.lyrics>summary::before{content:"\25B8";font-size:.85rem;transition:transform .15s ease}details.lyrics[open]>summary::before{transform:rotate(90deg)}.lyrics-body{margin:.3rem 0 .1rem;padding:.65rem .8rem;background:rgba(0,0,0,.22);border-left:2px solid var(--gold);border-radius:.4rem;white-space:pre-line;font-size:.92rem;line-height:1.9}.src{display:block;margin-top:.75rem;font-size:.78rem;color:var(--muted)}.tools{display:flex;align-items:center;justify-content:space-between;gap:.65rem}.btn{font:inherit;font-size:.85rem;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.45rem;padding:.45rem .8rem;cursor:pointer;min-height:44px}.btn:hover{border-color:var(--gold)}footer{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.9rem}@media(max-width:46rem){.songs{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main>
-<header><div class="eyebrow">經典華語歌 · 01–20</div><h1>金曲歌單排行榜</h1><p>按照片原順序收錄 20 首歌。用歌名、歌手或點歌編號快速查找。</p></header>
+<header><div class="eyebrow">經典華語歌 · 01–20</div><h1>金曲歌單排行榜</h1><p>按照片原順序收錄 20 首歌。用歌名、歌手或點歌編號快速查找，點「歌詞」即可展開閱讀。</p></header>
 <div class="filter" id="filter" hidden style="display:none"><label for="query">搜尋歌單</label><input type="search" id="query" placeholder="例如：鳳飛飛、02024" autocomplete="off"></div>
-<p id="count" role="status">20 首歌曲</p>
+<div class="tools"><p id="count" role="status">20 首歌曲</p><button type="button" id="toggle-all" class="btn">全部展開</button></div>
 <ol id="songs" class="songs" role="list">
 <li class="song" data-search="10646 月亮代表我的心 鄧麗君 1">
+  <div class="song-row">
   <span class="rank" aria-label="第 1 首">01</span>
   <div class="info"><h2>月亮代表我的心</h2><p>鄧麗君 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10646">10646</span></p></div>
-  <a href="https://music.apple.com/us/song/1417131975" aria-label="在 Apple Music 查看〈月亮代表我的心〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈月亮代表我的心〉歌詞">歌詞</summary>
+    <div class="lyrics-body">你問我愛你有多深 我愛你有幾分
+我的情也真 我的愛也真
+月亮代表我的心
+
+你問我愛你有多深 我愛你有幾分
+我的情不移 我的愛不變
+月亮代表我的心
+
+輕輕的一個吻 已經打動我的心
+深深的一段情 教我思念到如今
+
+你問我愛你有多深 我愛你有幾分
+你去想一想 你去看一看
+月亮代表我的心
+
+輕輕的一個吻 已經打動我的心
+深深的一段情 教我思念到如今
+
+你問我愛你有多深 我愛你有幾分
+你去想一想 你去看一看
+月亮代表我的心
+
+你去想一想 你去看一看
+月亮代表我的心
+<span class="src">演唱版本：<a href="https://music.apple.com/us/song/1417131975">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10483 甜蜜蜜 鄧麗君 2">
+  <div class="song-row">
   <span class="rank" aria-label="第 2 首">02</span>
   <div class="info"><h2>甜蜜蜜</h2><p>鄧麗君 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10483">10483</span></p></div>
-  <a href="https://music.apple.com/us/song/1821228011" aria-label="在 Apple Music 查看〈甜蜜蜜〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈甜蜜蜜〉歌詞">歌詞</summary>
+    <div class="lyrics-body">甜蜜蜜你笑得甜蜜蜜
+好像花兒開在春風裡
+開在春風裡
+
+在哪裡
+在哪裡見過你
+你的笑容這樣熟悉
+我一時想不起
+啊 在夢裡
+
+夢裡夢裡見過你
+甜蜜笑得多甜蜜
+是你是你
+夢見的就是你
+
+在哪裡
+在哪裡見過你
+你的笑容這樣熟悉
+我一時想不起
+啊 在夢裡
+
+在哪裡
+在哪裡見過你
+你的笑容這樣熟悉
+我一時想不起
+啊 在夢裡
+
+夢裡夢裡見過你
+甜蜜笑得多甜蜜
+是你是你
+夢見的就是你
+
+在哪裡
+在哪裡見過你
+你的笑容這樣熟悉
+我一時想不起
+啊 在夢裡
+<span class="src">演唱版本：<a href="https://music.apple.com/us/song/1821228011">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10513 最後一夜 蔡琴 3">
+  <div class="song-row">
   <span class="rank" aria-label="第 3 首">03</span>
   <div class="info"><h2>最後一夜</h2><p>蔡琴 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10513">10513</span></p></div>
-  <a href="https://music.apple.com/tw/song/1488936877" aria-label="在 Apple Music 查看〈最後一夜〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈最後一夜〉歌詞">歌詞</summary>
+    <div class="lyrics-body">踩不完惱人舞步
+喝不盡醉人醇酒
+良夜有誰為我留
+耳邊語輕柔
+
+走不完紅男綠女
+看不盡人海沉浮
+往事有誰為我訴
+空對華燈愁
+
+我也曾陶醉 在兩情相悅
+像飛舞中的彩蝶
+我也曾心碎 於黯然離別
+哭倒在露濕台階
+
+紅燈將滅酒也醒
+此刻該向它告別
+曲終人散 回頭一瞥
+嗯 最後一夜
+
+我也曾陶醉 在兩情相悅
+像飛舞中的彩蝶
+我也曾心碎 於黯然離別
+哭倒在露濕台階
+紅燈將滅酒也醒
+此刻該向它告別
+曲終人散 回頭一瞥
+嗯 最後一夜
+
+我也曾心碎 於黯然離別
+哭倒在露濕台階
+紅燈將滅酒也醒
+此刻該向它告別
+曲終人散回頭一瞥
+嗯 最後一夜
+<span class="src">演唱版本：<a href="https://music.apple.com/tw/song/1488936877">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="33249 城裡的月光 許美靜 4">
+  <div class="song-row">
   <span class="rank" aria-label="第 4 首">04</span>
   <div class="info"><h2>城裡的月光</h2><p>許美靜 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 33249">33249</span></p></div>
-  <a href="https://music.apple.com/tw/song/1442421110" aria-label="在 Apple Music 查看〈城裡的月光〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈城裡的月光〉歌詞">歌詞</summary>
+    <div class="lyrics-body">【城裡的月光把夢照亮 請守候它身旁】
+每顆心上某一個地方 總有個記憶揮不散
+每個深夜某一個地方 總有著最深的思量
+
+這個世間萬千的變化 愛把有情的人分兩端
+心若知道靈犀的方向 那怕不能夠朝夕相伴
+
+城裡的月光把夢照亮 請溫暖他心房
+看透了人間聚散 能不能多點快樂片段
+城裡的月光把夢照亮 請守候它身旁
+若有一天能重逢 讓幸福撒滿整個夜晚
+
+每顆心上某一個地方 總有個記憶揮不散
+每個深夜某一個地方 總有著最深的思量
+
+這個世間萬千的變化 愛把有情的人分兩端
+心若知道靈犀的方向 那怕不能夠朝夕相伴
+
+城裡的月光把夢照亮 請溫暖他心房
+看透了人間聚散 能不能多點快樂片段
+城裡的月光把夢照亮 請守候它身旁
+若有一天能重逢 讓幸福撒滿整個夜晚
+
+城裡的月光把夢照亮 請溫暖他心房
+看透了人間聚散 能不能多點快樂片段
+城裡的 月光 把夢照亮 請守候它身旁
+若有一天能重逢 讓幸福撒滿整個夜晚
+<span class="src">演唱版本：<a href="https://music.apple.com/tw/song/1442421110">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10187 追夢人 鳳飛飛 5">
+  <div class="song-row">
   <span class="rank" aria-label="第 5 首">05</span>
   <div class="info"><h2>追夢人</h2><p>鳳飛飛 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10187">10187</span></p></div>
-  <a href="https://music.apple.com/tw/song/1520370546" aria-label="在 Apple Music 查看〈追夢人〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈追夢人〉歌詞">歌詞</summary>
+    <div class="lyrics-body">讓青春吹動了你的長髮讓它牽引你的夢
+不知不覺這城市的歷史已記取了你的笑容
+紅紅心中藍藍的天是個生命的開始
+春雨不眠隔夜的你曾空獨眠的日子
+讓青春嬌豔的花朵綻開了深藏的紅顏
+飛去飛來的滿天的飛絮是幻想你的笑臉
+秋來春去紅塵中誰在宿命裡安排
+冰雪不語寒夜的你那難隱藏的光采
+看我看一眼吧莫讓紅顏守空枕
+青春無悔不死永遠的愛人
+讓流浪的足跡在荒漠裡寫下永久的回憶
+飄去飄來的筆跡是深藏的激情你的心語
+前塵紅世輪迴中誰在聲音裡徘徊
+癡情笑我凡俗的人世終難解的關懷
+看我看一眼吧莫讓紅顏守空枕
+青春無悔不死永遠的愛人
+讓青春吹動了你的長髮讓它牽引你的夢
+不知不覺這城市的歷史已記取了你的笑容
+紅紅心中藍藍的天是個生命的開始
+春雨不眠隔夜的你曾空獨眠的日子
+春雨不眠隔夜的你曾空獨眠的日子
+<span class="src">演唱版本：<a href="https://music.apple.com/tw/song/1520370546">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10847 一剪梅 費玉清 6">
+  <div class="song-row">
   <span class="rank" aria-label="第 6 首">06</span>
   <div class="info"><h2>一剪梅</h2><p>費玉清 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10847">10847</span></p></div>
-  <a href="https://music.apple.com/us/song/1887583861" aria-label="在 Apple Music 查看〈一剪梅〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈一剪梅〉歌詞">歌詞</summary>
+    <div class="lyrics-body">真情像草原廣闊
+層層風雨不能阻隔
+總有雲開日出時候
+萬丈陽光照耀你我
+真情像梅花開過
+冷冷冰雪不能淹沒
+就在最冷枝頭綻放
+看見春天走向你我
+雪花飄飄 北風蕭蕭
+天地一片蒼茫
+一剪寒梅 傲立雪中
+只為伊人飄香
+愛我所愛 無怨無悔
+此情 長留 心間
+雪花飄飄 北風蕭蕭
+天地一片蒼茫
+一剪寒梅 傲立雪中
+只為 伊人 飄香
+愛我所愛 無怨無悔
+此情 長留 心間
+<span class="src">演唱版本：<a href="https://music.apple.com/us/song/1887583861">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10496 小城故事 鄧麗君 7">
+  <div class="song-row">
   <span class="rank" aria-label="第 7 首">07</span>
   <div class="info"><h2>小城故事</h2><p>鄧麗君 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10496">10496</span></p></div>
-  <a href="https://music.apple.com/tw/song/1693963009" aria-label="在 Apple Music 查看〈小城故事〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈小城故事〉歌詞">歌詞</summary>
+    <div class="lyrics-body">小城故事多
+充滿喜和樂
+若是你到小城來
+收穫特別多
+
+看似一幅畫
+聽像一首歌
+人生境界真善美
+這裡已包括
+
+談的談
+說的說
+小城故事真不錯
+請你的朋友一起來
+小城來做客
+
+談的談
+說的說
+小城故事真不錯
+請你的朋友一起來
+小城來做客
+<span class="src">演唱版本：<a href="https://music.apple.com/tw/song/1693963009">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10219 掌聲響起 鳳飛飛 8">
+  <div class="song-row">
   <span class="rank" aria-label="第 8 首">08</span>
   <div class="info"><h2>掌聲響起</h2><p>鳳飛飛 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10219">10219</span></p></div>
-  <a href="https://music.apple.com/tw/song/1481235499" aria-label="在 Apple Music 查看〈掌聲響起〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈掌聲響起〉歌詞">歌詞</summary>
+    <div class="lyrics-body">孤獨站在這舞台
+聽到掌聲響起來
+我的心中有無限 感慨
+
+多少青春不在
+多少情懷已更改
+我還擁有你的愛
+
+好像初次的舞台
+聽到第一聲喝采
+我的眼淚 忍不住掉下來
+
+經過多少失敗
+經過多少等待
+告訴自己要忍耐
+
+掌聲響起來
+我心更明白
+你的愛將與我同在
+掌聲響起來
+我心更明白
+歌聲交會 你我的愛
+
+孤獨站在這舞台
+聽到掌聲響起來
+我的心中有無限感慨
+
+多少青春不在
+多少情懷已更改
+我還擁有你的愛
+
+好像初次的舞台
+聽到第一聲喝采
+我的眼淚忍不住 掉下來
+
+經過多少失敗
+經過多少等待
+告訴自己要忍耐
+
+掌聲響起來
+我心更明白
+你的愛將與我同在
+掌聲響起來
+我心更明白
+歌聲交會 你我的愛
+
+掌聲響起來
+我心更明白
+你的愛將與我同在
+掌聲響起來
+我心更明白
+歌聲交會 你我的愛
+<span class="src">演唱版本：<a href="https://music.apple.com/tw/song/1481235499">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="11059 酒矸倘賣無 蘇芮 9">
+  <div class="song-row">
   <span class="rank" aria-label="第 9 首">09</span>
   <div class="info"><h2>酒矸倘賣無</h2><p>蘇芮 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 11059">11059</span></p></div>
-  <a href="https://music.apple.com/tw/song/1615364000" aria-label="在 Apple Music 查看〈酒矸倘賣無〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈酒矸倘賣無〉歌詞">歌詞</summary>
+    <div class="lyrics-body">酒矸倘賣無 酒矸倘賣無
+酒矸倘賣無 酒矸倘賣無
+
+多麼熟悉的聲音
+陪我多少年風和雨
+從來不需要想起
+永遠也不會忘記
+
+沒有天哪有地
+沒有地哪有家
+沒有家哪有你
+沒有你哪有我
+
+假如你不曾養育我
+給我溫暖的生活
+假如你不曾保護我
+我的命運將會是什麼
+
+是你撫養我長大
+陪我說第一句話
+是你給我一個家
+讓我與你共同擁有它
+
+雖然你不能開口說一句話
+卻更能明白人世間的黑白與真假
+雖然你不會表達你的真情
+卻付出了熱忱的生命
+
+遠處傳來你多麼熟悉的聲音
+讓我想起你多麼慈祥的心靈
+什麼時候你才回到我身旁
+讓我再和你一起唱
+
+酒矸倘賣無 酒矸倘賣無
+酒矸倘賣無 酒矸倘賣無
+酒矸倘賣無 酒矸倘賣無
+酒矸倘賣無 酒矸倘賣無
+
+多麼熟悉的聲音
+陪我多少年風和雨
+從來不需要想起
+永遠也不會忘記
+
+沒有天哪有地
+沒有地哪有家
+沒有家哪有你
+沒有你哪有我
+
+多麼熟悉的聲音
+陪我多少年風和雨
+從來不需要想起
+永遠也不會忘記
+
+酒矸倘賣無 酒矸倘賣無
+酒矸倘賣無 酒矸倘賣無
+酒矸倘賣無 (酒矸倘賣無) 酒矸倘賣無 (酒矸倘賣無)
+酒矸倘賣無 (酒矸倘賣無) 酒矸倘賣無 (酒矸倘賣無)
+
+酒矸倘賣無 酒矸倘賣無
+酒矸倘賣無 酒矸倘賣無
+<span class="src">演唱版本：<a href="https://music.apple.com/tw/song/1615364000">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10768 流水年華 鳳飛飛 10">
+  <div class="song-row">
   <span class="rank" aria-label="第 10 首">10</span>
   <div class="info"><h2>流水年華</h2><p>鳳飛飛 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10768">10768</span></p></div>
-  <a href="https://music.apple.com/tw/song/1693968042" aria-label="在 Apple Music 查看〈流水年華〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈流水年華〉歌詞">歌詞</summary>
+    <div class="lyrics-body">朦朧的街燈 靜靜躺在小雨中
+往事又掠過我心頭
+猶記離別的時候 緊緊握住我的雙手
+輕輕一句多珍重 眼兒也朦朧
+
+年華似水流 轉眼又是春風柔
+層層的相思也悠悠
+他鄉風寒露更濃 勸君早晚要好保重
+期待他日再相逢 共度白首
+
+今宵微寒 路上行人匆匆
+朦朧的街燈 孤立在小雨中
+遠處傳來幽幽的歌聲
+句句在我心田
+
+年華似水流 轉眼又是春風柔
+層層的相思也悠悠
+他鄉風寒露更濃 勸君早晚要好保重
+期待他日再相逢 共度白首
+
+今宵微寒 路上行人匆匆
+朦朧的街燈 孤立在小雨中
+遠處傳來幽幽的歌聲
+句句在我心田
+
+年華似水流 轉眼又是春風柔
+層層的相思也悠悠
+他鄉風寒露更濃 勸君早晚要好保重
+期待他日再相逢 我期待他日再相逢
+共度白首
+<span class="src">演唱版本：<a href="https://music.apple.com/tw/song/1693968042">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="02024 新鴛鴦蝴蝶夢 黃安 11">
+  <div class="song-row">
   <span class="rank" aria-label="第 11 首">11</span>
   <div class="info"><h2>新鴛鴦蝴蝶夢</h2><p>黃安 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 02024">02024</span></p></div>
-  <a href="https://music.apple.com/tw/song/1765677325" aria-label="在 Apple Music 查看〈新鴛鴦蝴蝶夢〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈新鴛鴦蝴蝶夢〉歌詞">歌詞</summary>
+    <div class="lyrics-body">昨日像那東流水 離我遠去不可留
+今日亂我心 多煩憂
+抽刀斷水水更流 舉杯消愁愁更愁
+明朝清風四飄流
+
+由來只聞新人笑 有誰聽到舊人哭
+愛情兩個字 好辛苦
+是要問一個明白 還是要裝作糊塗
+知多知少難知足
+
+看似個鴛鴦蝴蝶 不應該的年代
+可是誰又能擺脫人世間的悲哀
+花花世界 鴛鴦蝴蝶
+在人間已是癲 何苦要上青天
+不如溫柔同眠
+
+昨日像那東流水 離我遠去不可留
+今日亂我心 多煩憂
+抽刀斷水水更流 舉杯消愁愁更愁
+明朝清風四飄流
+
+由來只聞新人笑 有誰聽到舊人哭
+愛情兩個字 好辛苦
+是要問一個明白 還是要裝作糊塗
+知多知少難知足
+
+看似個鴛鴦蝴蝶 不應該的年代
+可是誰又能擺脫人世間的悲哀
+花花世界 鴛鴦蝴蝶
+在人間已是癲 何苦要上青天
+不如溫柔同眠
+
+看似個鴛鴦蝴蝶 不應該的年代
+可是誰又能擺脫人世間的悲哀
+花花世界 鴛鴦蝴蝶
+在人間已是癲 何苦要上青天
+不如溫柔同眠
+<span class="src">演唱版本：<a href="https://music.apple.com/tw/song/1765677325">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10550 台北的天空 王芷蕾 12">
+  <div class="song-row">
   <span class="rank" aria-label="第 12 首">12</span>
   <div class="info"><h2>台北的天空</h2><p>王芷蕾 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10550">10550</span></p></div>
-  <a href="https://www.youtube.com/watch?v=ZGRrJY7VELU" aria-label="在 官方歌詞影片 查看〈台北的天空〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>官方歌詞影片</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈台北的天空〉歌詞">歌詞</summary>
+    <div class="lyrics-body">風好像倦了 雲好像累了
+這世界再沒有屬於自己的夢想
+我走過青春 我失落年少
+如今我又再回到思念的地方
+
+台北的天空有我年輕的笑容
+還有我們休息和共享的角落
+台北的天空常在你我的心中
+多少風雨的歲月我只願和你渡過
+
+風也曾溫暖 雨也曾輕柔
+這世界又好像充滿熟悉的陽光
+我走過異鄉 我走過滄桑
+如今我又再回到自己的地方
+
+台北的天空有我年輕的笑容
+還有我們休息和共享的角落
+台北的天空常在你我的心中
+多少風雨的歲月我只願和你渡過
+
+台北的天空有我年輕的笑容
+還有我們休息和共享的角落
+台北的天空常在你我的心中
+多少風雨的歲月我只願和你渡過
+<span class="src">演唱版本：<a href="https://www.youtube.com/watch?v=ZGRrJY7VELU">官方歌詞影片 ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10346 往事只能回味 尤雅 13">
+  <div class="song-row">
   <span class="rank" aria-label="第 13 首">13</span>
   <div class="info"><h2>往事只能回味</h2><p>尤雅 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10346">10346</span></p></div>
-  <a href="https://music.apple.com/us/song/1740235148" aria-label="在 Apple Music 查看〈往事只能回味〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈往事只能回味〉歌詞">歌詞</summary>
+    <div class="lyrics-body">時光已逝永不回
+往事只能回味
+憶童年時竹馬青梅
+兩小無猜日夜相隨
+
+春風又吹紅了花蕊
+你已經也添了新歲
+你就要變心像時光難倒回
+我只有在夢裡相依偎
+
+時光已逝永不回
+往事只能回味
+憶童年時竹馬青梅
+兩小無猜日夜相隨
+
+春風又吹紅了花蕊
+你已經也添了新歲
+你就要變心像時光難倒回
+我只有在夢裡相依偎
+
+春風又吹紅了花蕊
+你已經也添了新歲
+你就要變心像時光難倒回
+我只有在夢裡相依偎
+<span class="src">演唱版本：<a href="https://music.apple.com/us/song/1740235148">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10449 梅花 劉家昌 14">
+  <div class="song-row">
   <span class="rank" aria-label="第 14 首">14</span>
   <div class="info"><h2>梅花</h2><p>劉家昌 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10449">10449</span></p></div>
-  <a href="https://music.apple.com/us/song/1484499261" aria-label="在 Apple Music 查看〈梅花〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈梅花〉歌詞">歌詞</summary>
+    <div class="lyrics-body">梅花梅花滿天下
+愈冷它愈開花
+梅花堅忍象徵我們
+巍巍的大中華
+
+看那遍地開了梅花
+有土地就有它
+冰雪風雨它都不怕
+它是我的國花
+
+梅花梅花滿天下
+愈冷它愈開花
+梅花堅忍象徵我們
+巍巍的大中華
+
+看那遍地開了梅花
+有土地就有它
+冰雪風雨它都不怕
+它是我的國花
+<span class="src">演唱版本：<a href="https://music.apple.com/us/song/1484499261">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10136 在水一方 鄧麗君 15">
+  <div class="song-row">
   <span class="rank" aria-label="第 15 首">15</span>
   <div class="info"><h2>在水一方</h2><p>鄧麗君 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10136">10136</span></p></div>
-  <a href="https://music.apple.com/tw/song/1814210440" aria-label="在 Apple Music 查看〈在水一方〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈在水一方〉歌詞">歌詞</summary>
+    <div class="lyrics-body">綠草 蒼蒼 白霧 茫茫
+有位 佳人 在水 一方
+綠草 萋萋 白霧 迷離
+有位 佳人 靠水 而居
+
+我願逆流而上
+依偎在她身旁
+無奈前有險灘
+道路又遠又長
+
+我願順流而下
+找尋她的方向
+卻見依稀彷彿
+她在水的中央
+
+我願逆流而上
+與她輕言細語
+無奈前有險灘
+道路曲折無已
+
+我願順流而下
+找尋她的蹤跡
+卻見彷彿依稀
+她在水中佇立
+
+綠草 蒼蒼 白霧 茫茫
+有位 佳人 在水 一方
+<span class="src">演唱版本：<a href="https://music.apple.com/tw/song/1814210440">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10334 我是一片雲 鳳飛飛 16">
+  <div class="song-row">
   <span class="rank" aria-label="第 16 首">16</span>
   <div class="info"><h2>我是一片雲</h2><p>鳳飛飛 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10334">10334</span></p></div>
-  <a href="https://music.apple.com/tw/song/1481131745" aria-label="在 Apple Music 查看〈我是一片雲〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈我是一片雲〉歌詞">歌詞</summary>
+    <div class="lyrics-body">我是一片雲，天空是我家，
+朝迎旭日升，暮送夕陽下，
+我是一片雲，自在又瀟灑，
+身隨魂夢飛，它來去無牽掛。
+
+我是一片雲，天空是我家，
+朝迎旭日升，暮送夕陽下，
+我是一片雲，自在又瀟灑，
+身隨魂夢飛，它來去無牽掛。
+
+我是一片雲，自在又瀟灑，
+身隨魂夢飛，它來去無牽掛。
+<span class="src">演唱版本：<a href="https://music.apple.com/tw/song/1481131745">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10260 一簾幽夢 劉家昌 17">
+  <div class="song-row">
   <span class="rank" aria-label="第 17 首">17</span>
   <div class="info"><h2>一簾幽夢</h2><p>劉家昌 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10260">10260</span></p></div>
-  <a href="https://music.apple.com/us/song/1714166313" aria-label="在 Apple Music 查看〈一簾幽夢〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈一簾幽夢〉歌詞">歌詞</summary>
+    <div class="lyrics-body">我有一簾幽夢
+不知與誰能共
+多少秘密在其中
+欲訴無人能懂
+
+窗外更深露重
+今夜落花成塚
+春來春去俱無蹤
+徒留一簾幽夢
+
+誰能解我情衷
+誰將柔情深種
+若能相知又相逢
+共此一簾幽夢
+
+窗外更深露重
+今夜落花成塚
+春來春去俱無蹤
+徒留一簾幽夢
+
+誰能解我情衷
+誰將柔情深種
+若能相知又相逢
+共此一簾幽夢
+
+窗外更深露重
+今夜落花成塚
+春來春去俱無蹤
+徒留一簾幽夢
+<span class="src">演唱版本：<a href="https://music.apple.com/us/song/1714166313">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10312 美酒加咖啡 鄧麗君 18">
+  <div class="song-row">
   <span class="rank" aria-label="第 18 首">18</span>
   <div class="info"><h2>美酒加咖啡</h2><p>鄧麗君 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10312">10312</span></p></div>
-  <a href="https://music.apple.com/us/song/868016133" aria-label="在 Apple Music 查看〈美酒加咖啡〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈美酒加咖啡〉歌詞">歌詞</summary>
+    <div class="lyrics-body">美酒加咖啡 我只要喝一杯
+想起了過去 又喝了第二杯
+明知道愛情像流水 管他去愛誰
+我要美酒加咖啡 一杯再一杯
+
+我並沒有醉 我只是心兒碎
+開放的花蕊 你怎麼也流淚
+如果你也是心兒碎 陪你喝一杯
+我要美酒加咖啡 一杯再一杯
+
+我並沒有醉 我只是心兒碎
+開放的花蕊 你怎麼也流淚
+如果你也是心兒碎 陪你喝一杯
+我要美酒加咖啡 一杯再一杯
+
+一杯再一杯
+<span class="src">演唱版本：<a href="https://music.apple.com/us/song/868016133">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10195 凡人歌 李宗盛 19">
+  <div class="song-row">
   <span class="rank" aria-label="第 19 首">19</span>
   <div class="info"><h2>凡人歌</h2><p>李宗盛 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10195">10195</span></p></div>
-  <a href="https://music.apple.com/tw/song/379614562" aria-label="在 Apple Music 查看〈凡人歌〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈凡人歌〉歌詞">歌詞</summary>
+    <div class="lyrics-body">你我皆凡人 生在人世間
+終日奔波苦 一刻不得閒
+既然不是仙 難免有雜念
+道義放兩旁 利字擺中間
+
+多少男子漢 一怒為紅顏
+多少同林鳥 已成分飛燕
+人生何其短 何必苦苦戀
+愛人不見了 向誰去喊冤
+
+問你何時曾看見 這世界為了人們改變
+有了夢寐以求的容顏 是否就算是擁有春天
+
+你我皆凡人 生在人世間
+終日奔波苦 一刻不得閒
+你既然不是仙 難免有雜念
+道義放兩旁 把利字擺中間
+
+多少男子漢 一怒為紅顏
+多少同林鳥 已成了分飛燕
+人生何其短 何必苦苦戀
+愛人不見了 向誰去喊冤
+
+問你何時曾看見 這世界為了人們改變
+有了夢寐以求的容顏 是否就算是擁有春天
+<span class="src">演唱版本：<a href="https://music.apple.com/tw/song/379614562">Apple Music ↗</a></span></div>
+  </details>
 </li>
 <li class="song" data-search="10591 何日君再來 鄧麗君 20">
+  <div class="song-row">
   <span class="rank" aria-label="第 20 首">20</span>
   <div class="info"><h2>何日君再來</h2><p>鄧麗君 <span aria-hidden="true">·</span> <span class="code" aria-label="點歌編號 10591">10591</span></p></div>
-  <a href="https://music.apple.com/tw/song/1821227055" aria-label="在 Apple Music 查看〈何日君再來〉歌詞">查看歌詞 <span aria-hidden="true">↗</span><small>Apple Music</small></a>
+  </div>
+  <details class="lyrics">
+    <summary aria-label="展開〈何日君再來〉歌詞">歌詞</summary>
+    <div class="lyrics-body">好花不常開 好景不常在
+愁堆解笑眉 淚灑相思帶
+今宵離別後 何日君再來
+喝完了這杯 請進點小菜
+人生難得幾回醉 不歡更何待
+(來來來 喝完了這杯再說吧)
+今宵離別後 何日君再來
+
+停唱陽關疊 重擎白玉杯
+殷勤頻致語 牢牢撫君懷
+今宵離別後 何日君再來
+喝完了這杯 請進點小菜
+人生難得幾回醉 不歡更何待
+(哎 再喝一杯 乾了吧)
+今宵離別後 何日君再來
+<span class="src">演唱版本：<a href="https://music.apple.com/tw/song/1821227055">Apple Music ↗</a></span></div>
+  </details>
 </li>
 </ol>
-<footer><p>歌名與點歌編號來自照片。歌手是歌詞連結所選的演唱版本，不代表照片所列的點唱版本。本站不轉載歌詞全文。</p></footer>
+<footer><p>歌名與點歌編號來自照片。歌手是站內歌詞與連結所選的演唱版本，不代表照片所列的點唱版本。歌詞全文收錄於站內，文字來源為 LRCLib，個別用字或段落可能與發行版本略有出入。</p></footer>
 </main>
 <script>
 const filter = document.querySelector('#filter');
@@ -134,6 +789,14 @@ function update(){
   }
   count.textContent = found ? `${found} 首歌曲` : '找不到符合的歌曲';
 }
+const allBtn = document.querySelector('#toggle-all');
+allBtn.addEventListener('click', () => {
+  const visible = [...document.querySelectorAll('.song')].filter(e => !e.hidden);
+  const open = allBtn.getAttribute('aria-pressed') === 'true';
+  visible.forEach(e => { e.querySelector('details.lyrics').open = !open; });
+  allBtn.setAttribute('aria-pressed', String(!open));
+  allBtn.textContent = !open ? '全部收合' : '全部展開';
+});
 filter.hidden = false;
 filter.removeAttribute('style');
 query.addEventListener('input', update);
