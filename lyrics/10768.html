@@ -14,8 +14,15 @@ header{border-block:1px solid var(--line);padding:1.2rem 0 1.3rem;margin:1rem 0 
 .eyebrow{color:var(--gold);letter-spacing:.22em;font-size:.95rem;font-weight:700}
 h1{font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.15;margin:.35rem 0 .55rem}
 .meta{margin:0;color:var(--muted)}
-.lyrics-body{white-space:pre-line;font-size:1.42rem;line-height:2.05;padding:1rem 1.1rem;background:var(--card);border-left:3px solid var(--gold);border-radius:.5rem;margin:0 0 1rem}
+.lyrics-body{white-space:pre-line;font-size:var(--lyric-size,1.42rem);line-height:2.05;padding:1rem 1.1rem;background:var(--card);border-left:3px solid var(--gold);border-radius:.5rem;margin:0 0 1rem}
 .src{font-size:1.05rem;color:var(--muted)}.src a{color:var(--gold);text-underline-offset:.19rem}.src a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.fs-bar{display:flex;align-items:center;gap:.7rem;margin:0 0 .9rem}
+.fs-btn{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:.55rem;min-width:68px;min-height:52px;cursor:pointer}
+#fs-minus{font-size:1.25rem}#fs-plus{font-size:1.6rem;color:var(--gold);border-color:var(--gold)}
+.fs-btn:hover:not(:disabled){border-color:var(--gold)}
+.fs-btn:disabled{opacity:.4;cursor:default}
+.fs-val{font-size:1.1rem;color:var(--muted);min-width:3.6em;text-align:center}
+.fs-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .pager{display:flex;justify-content:space-between;gap:.75rem;margin:1.5rem 0 0;border-top:1px solid var(--line);padding-top:.5rem}
 .pager a{color:var(--gold);text-decoration:none;font-size:1.05rem;min-height:44px;display:flex;flex-direction:column;justify-content:center;max-width:48%}
 .pager a small{color:var(--muted);font-size:.82rem}.pager a.next{text-align:right}.pager a:hover{text-decoration:underline}
@@ -23,10 +30,17 @@ h1{font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.15;margin:.35rem 0 .55rem}
 footer{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem;font-size:1.02rem;color:var(--muted)}
 footer a{color:var(--gold)}
 </style>
+<script>try{var v=localStorage.getItem('classic-songbook-font');if(v)document.documentElement.style.setProperty('--lyric-size',v)}catch(e){}
+</script>
 </head>
 <body><main>
 <a class="back" href="../index.html">← 返回歌單</a>
 <header><div class="eyebrow">金曲歌單排行榜 · 10</div><h1>流水年華</h1><p class="meta">鳳飛飛 <span aria-hidden="true">·</span> 點歌編號 10768</p></header>
+<div class="fs-bar" role="group" aria-label="調整歌詞字級大小">
+<button type="button" class="fs-btn" id="fs-minus" aria-label="縮小歌詞字級">A−</button>
+<output class="fs-val" id="fs-val" aria-live="polite">標準</output>
+<button type="button" class="fs-btn" id="fs-plus" aria-label="放大歌詞字級">A＋</button>
+</div>
 <div class="lyrics-body">朦朧的街燈 靜靜躺在小雨中
 往事又掠過我心頭
 猶記離別的時候 緊緊握住我的雙手
@@ -61,5 +75,24 @@ footer a{color:var(--gold)}
 <nav class="pager" aria-label="上下首"><a href="11059.html"><small>← 上一首</small>酒矸倘賣無</a><a class="next" href="02024.html"><small>下一首 →</small>新鴛鴦蝴蝶夢</a></nav>
 <footer><p>歌詞文字來源為 LRCLib，個別用字或段落可能與發行版本略有出入。<a href="../index.html">回到歌單</a></p></footer>
 </main>
+<script>
+(function(){
+  var SIZES=['1.15rem','1.28rem','1.42rem','1.6rem','1.8rem','2rem'];
+  var LABELS=['較小','小','標準','大','更大','最大'];
+  var KEY='classic-songbook-font';
+  var minus=document.getElementById('fs-minus'),plus=document.getElementById('fs-plus'),val=document.getElementById('fs-val');
+  var i=2;
+  try{var s=localStorage.getItem(KEY);if(s)i=Math.max(0,SIZES.indexOf(s)<0?2:SIZES.indexOf(s));}catch(e){}
+  function apply(){
+    document.documentElement.style.setProperty('--lyric-size',SIZES[i]);
+    try{localStorage.setItem(KEY,SIZES[i])}catch(e){}
+    val.textContent=LABELS[i];
+    minus.disabled=(i===0);plus.disabled=(i===SIZES.length-1);
+  }
+  minus.addEventListener('click',function(){if(i>0){i--;apply();}});
+  plus.addEventListener('click',function(){if(i<SIZES.length-1){i++;apply();}});
+  apply();
+})();
+</script>
 </body>
 </html>
